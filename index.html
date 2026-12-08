@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semua Bersuara</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Tata letak: gaya stiker (garis tebal, bayangan bergeser) supaya terasa seperti permainan untuk siswa SMP.
+   Warna: biru laut sebagai aksen, kuning sebagai tombol utama, empat warna kartu A-D dari lampiran cetak. */
+:root{
+  --bg:#E8F5FF; --surface:#FFFFFF; --surface2:#F1F7FC; --ink:#1D2B3A; --muted:#51647A; --edge:#1D2B3A; --shadow:#1D2B3A; --line:#C9D8E6;
+  --accent:#2F6FE4; --accent-ink:#FFFFFF; --accent-soft:#DCE8FD; --hi:#FFD23F; --hi-ink:#1D2B3A;
+  --warn:#B3420A; --warn-soft:#FFE8DA; --ok:#1E7A46; --ok-soft:#DDF4E6;
+  --a:#8A3B12; --a-bg:#FBEFE8; --b:#1F4E79; --b-bg:#E9F1F8; --c:#2E6B34; --c-bg:#EAF4EA; --d:#5B2C83; --d-bg:#F2ECF8;
+  --sun:#E0A100; --heat:#C2410C; --gas:#7C8F96; --ground:#6B8E5A; --sea:#3C7FA8; --sky:#BFE6FF; --sand:#F1D9A5; --roof:#E4572E;
+  --f-head:'Baloo 2','Trebuchet MS',system-ui,sans-serif; --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1A2B; --surface:#17263B; --surface2:#1E3350; --ink:#EEF3F9; --muted:#A5B8CE; --edge:#7E9CC0; --shadow:#060C16; --line:#2C4566;
+  --accent:#7FB0FF; --accent-ink:#0B1A33; --accent-soft:#1D3557; --warn:#F0A27A; --warn-soft:#2B1E17; --ok:#8CCB92; --ok-soft:#16271A;
+  --a:#F0A27A; --a-bg:#2B1E17; --b:#8DBBE6; --b-bg:#16232F; --c:#8CCB92; --c-bg:#16271A; --d:#C7A3E8; --d-bg:#231A2E;
+  --sun:#F2C14E; --heat:#F08A5D; --gas:#9DB2B9; --ground:#7FA36D; --sea:#4F93BD; --sky:#1A3558; --sand:#8C7A55; --roof:#F08A5D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1A2B; --surface:#17263B; --surface2:#1E3350; --ink:#EEF3F9; --muted:#A5B8CE; --edge:#7E9CC0; --shadow:#060C16; --line:#2C4566;
+  --accent:#7FB0FF; --accent-ink:#0B1A33; --accent-soft:#1D3557; --warn:#F0A27A; --warn-soft:#2B1E17; --ok:#8CCB92; --ok-soft:#16271A;
+  --a:#F0A27A; --a-bg:#2B1E17; --b:#8DBBE6; --b-bg:#16232F; --c:#8CCB92; --c-bg:#16271A; --d:#C7A3E8; --d-bg:#231A2E;
+  --sun:#F2C14E; --heat:#F08A5D; --gas:#9DB2B9; --ground:#7FA36D; --sea:#4F93BD; --sky:#1A3558; --sand:#8C7A55; --roof:#F08A5D; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7vw,3.4rem);font-weight:800}
+h2{font-size:1.6rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:800}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--edge);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.top-in{max-width:980px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-head);font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:6px;margin-left:auto;align-items:center}
+.nav a{padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:800;font-size:.92rem;border:2px solid transparent}
+.nav a[aria-current="page"]{background:var(--hi);color:var(--hi-ink);border-color:var(--edge)}
+#timerbar{display:none;width:100%;align-items:center;gap:10px;flex-wrap:wrap}
+#timerbar.on{display:flex}
+.tlabel{font-size:.88rem;color:var(--muted);font-weight:700;flex:1 1 140px;min-width:0}
+.tclock{font-family:var(--f-head);font-weight:800;font-size:1.8rem;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.tclock.low{color:var(--warn)} .tclock.over{color:var(--warn);animation:pulse 1.2s ease-in-out 3}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.tclock.over{animation:none}.btn{transition:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 18px;border-radius:14px;border:2px solid var(--edge);background:var(--surface);cursor:pointer;font-weight:800;text-decoration:none;color:var(--ink);box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn.pri{background:var(--hi);color:var(--hi-ink)}
+.btn.sm{min-height:38px;padding:4px 12px;font-size:.92rem;box-shadow:2px 2px 0 var(--shadow)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+main{padding-top:20px}
+.panel{background:var(--surface);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow);border-radius:18px;padding:18px;min-width:0}
+.panel.soft{background:var(--accent-soft);box-shadow:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--warn-soft);color:var(--warn);border:2px solid var(--warn)}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.stack>*+*{margin-top:14px}
+.foot{margin-top:36px;padding-top:14px;border-top:2px dashed var(--line);font-size:.9rem;color:var(--muted)}
+
+.scene{border:2px solid var(--edge);border-radius:22px;overflow:hidden;box-shadow:5px 5px 0 var(--shadow);background:var(--sky)}
+.scene svg{display:block;width:100%;height:auto}
+.hero{display:grid;gap:18px;padding-top:6px}
+.hero p.lead{font-size:1.15rem;max-width:58ch;margin:0}
+.entry{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:transform .1s}
+.entry:hover{transform:translate(-2px,-2px)}
+.entry h2{color:var(--accent)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--hi);color:var(--hi-ink);border:2px solid var(--edge);font-family:var(--f-head);font-weight:800;display:grid;place-items:center}
+
+label.f{display:block;font-weight:800;font-size:.95rem;margin-bottom:4px}
+input[type=text],select,textarea{width:100%;background:var(--surface);border:2px solid var(--edge);border-radius:12px;padding:9px 12px;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.notice{border:2px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:14px;font-size:.96rem}
+.notice.ok{border-color:var(--ok);background:var(--ok-soft)}
+.notice.info{border-color:var(--accent);background:var(--accent-soft)}
+
+.stepper{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;scroll-snap-type:x proximity}
+.stepper button{flex:1 0 auto;scroll-snap-align:start;text-align:left;background:var(--surface);border:2px solid var(--edge);border-radius:14px;padding:8px 12px;cursor:pointer;min-width:132px;box-shadow:2px 2px 0 var(--shadow)}
+.stepper button b{display:block;font-family:var(--f-head);font-size:.85rem;color:var(--muted)}
+.stepper button span{font-weight:800;font-size:.95rem}
+.stepper button[aria-current="step"]{background:var(--hi);color:var(--hi-ink)}
+.stepper button[aria-current="step"] b{color:var(--hi-ink)}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.subtabs button{border:2px solid var(--edge);background:var(--surface);border-radius:99px;padding:6px 14px;cursor:pointer;font-weight:800;font-size:.95rem;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.subtabs button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:2px solid var(--edge);background:var(--surface);border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:800;min-height:44px}
+.tabs button[aria-current="true"]{background:var(--hi);color:var(--hi-ink)}
+
+.kartu{border:3px dashed var(--kc);background:var(--kb);border-radius:18px;padding:16px;min-width:0}
+.kartu h3{color:var(--kc);margin-bottom:6px}
+.kartu ul{margin:6px 0;padding-left:1.2em}
+.kA{--kc:var(--a);--kb:var(--a-bg)} .kB{--kc:var(--b);--kb:var(--b-bg)} .kC{--kc:var(--c);--kb:var(--c-bg)} .kD{--kc:var(--d);--kb:var(--d-bg)}
+.kR{--kc:var(--accent);--kb:var(--accent-soft)}
+.kunci{display:inline-block;font-family:var(--f-head);font-weight:800;background:var(--kc);color:var(--surface);border-radius:10px;padding:0 10px;margin-right:6px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:800;background:var(--surface2);color:var(--muted);border:1.5px solid var(--line)}
+.chip.T{background:var(--ok-soft);color:var(--ok)} .chip.R{background:var(--warn-soft);color:var(--warn)}
+
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--edge);vertical-align:middle;flex:none}
+.av svg{width:68%;height:68%;fill:#fff;stroke:#1D2B3A;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.av.big{width:56px;height:56px}
+.avpick{display:flex;gap:6px;flex-wrap:wrap}
+.avpick button{background:none;border:0;padding:3px;border-radius:50%;cursor:pointer}
+.avpick button[aria-pressed="true"] .av{box-shadow:0 0 0 3px var(--hi),0 0 0 5px var(--edge)}
+.who{display:inline-flex;align-items:center;gap:8px}
+
+.turn{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shadow)}
+.turn small{display:block;opacity:.9;font-weight:700}
+.turn b{font-family:var(--f-head);font-size:1.6rem;line-height:1.1;display:block}
+.turn .btn{margin-left:auto;background:var(--surface);color:var(--ink)}
+.member.now{background:var(--accent-soft)}
+.stars{display:flex;align-items:center;gap:8px;font-family:var(--f-head);font-weight:800;font-size:1.5rem}
+.stars i{font-style:normal;color:#FFB800;-webkit-text-stroke:1.5px var(--edge)}
+.tally{width:100%;border-collapse:collapse;font-size:.95rem}
+.tally th,.tally td{padding:6px 4px;text-align:center;border-bottom:2px solid var(--line)}
+.tally th:first-child,.tally td:first-child{text-align:left;font-weight:800}
+.cnt{display:inline-flex;align-items:center;gap:4px}
+.cnt button{width:34px;height:34px;border-radius:10px;border:2px solid var(--edge);background:var(--surface);cursor:pointer;font-weight:800;line-height:1}
+.cnt output{min-width:1.6ch;display:inline-block;font-variant-numeric:tabular-nums;font-weight:800}
+.bar{height:10px;border-radius:6px;background:var(--surface2);border:1.5px solid var(--edge);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:#FFB800}
+.tablewrap{overflow-x:auto}
+
+.sim svg{width:100%;height:auto;max-height:340px;background:var(--surface2);border-radius:14px;border:2px solid var(--edge)}
+.sim .sunl{stroke:var(--sun);fill:var(--sun)} .sim .heat{stroke:var(--heat);fill:var(--heat)} .sim .back{stroke:var(--heat);fill:var(--heat);opacity:.55}
+.sim .gasdot{fill:var(--gas)} .sim .layer{fill:var(--gas);opacity:.16}
+input[type=range]{width:100%;accent-color:var(--accent);height:34px}
+.dialog{display:grid;gap:8px}
+.bub{padding:8px 12px;border-radius:14px;background:var(--surface2);font-size:.97rem;border:2px solid var(--line)}
+.bub.good{background:var(--ok-soft);border-color:var(--ok)} .bub.bad{background:var(--warn-soft);border-color:var(--warn)}
+
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:26;background:var(--surface);border-top:3px solid var(--edge);border-radius:22px 22px 0 0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-height:64vh;overflow:auto;box-shadow:0 -6px 0 var(--shadow)}
+.sheet-in{max-width:980px;margin:0 auto}
+.lv{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.lv button{flex:1 1 90px;border:2px solid var(--edge);background:var(--surface);border-radius:12px;padding:6px 8px;cursor:pointer;font-weight:800;min-height:42px}
+.lv button[aria-current="true"]{background:var(--hi);color:var(--hi-ink)}
+.phr{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.phr li{background:var(--surface2);border:2px solid var(--line);border-radius:12px;padding:6px 12px}
+.phr b{color:var(--accent)}
+.undi{font-family:var(--f-head);font-weight:800;font-size:clamp(4rem,18vw,7rem);text-align:center;color:var(--accent);line-height:1}
+.copybox{font-size:.85rem;min-height:160px}
+.big{font-size:1.08rem}
+</style>
+
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#FFD23F" stroke="#1D2B3A" stroke-width="2"/><path d="M6 19c3-3 5 3 8 0s5 3 8 0 3 0 4 0" fill="none" stroke="#1D2B3A" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="#1D2B3A"/><circle cx="20" cy="12" r="1.8" fill="#1D2B3A"/></svg>Semua Bersuara</a>
+  <nav class="nav" aria-label="Ruang"><a href="#" id="n-home">Beranda</a><a href="#guru" id="n-guru">Guru</a><a href="#kelompok" id="n-kel">Tim</a><button class="btn sm" data-act="fs" aria-label="Ubah ukuran teks">Aa</button></nav>
+  <div id="timerbar" role="timer">
+    <div class="tlabel" id="tlabel"></div>
+    <div class="tclock" id="tclock">00:00</div>
+    <button class="btn sm pri" data-act="timer-toggle" id="tbtn">Mulai</button>
+    <button class="btn sm" data-act="timer-reset">Ulang</button>
+  </div>
+</div></header>
+
+<main class="wrap" id="view"></main>
+<div id="floaters"></div>
+
+<script>
+/* ============ DATA ISI (selaras Lampiran B artikel) ============ */
+const JUDUL={1:'Kenalan dulu',2:'Paham dulu',3:'Siapa jadi apa?',4:'Saatnya diskusi',5:'Giliran presentasi',6:'Cek dan renungkan'};
+const SUBJ={a:'Baca petunjukmu',b:'Gantian cerita',c:'Kasih tanggapan',d:'Tulis jawaban tim',tes:'Tes sendiri',ref:'Cerita pengalamanmu',end:'Hasil timmu'};
+const DUR={'1':600,'2':600,'3':300,'4a':240,'4b':480,'4c':360,'4d':420,'5':900,'6tes':480,'6ref':300,'6end':120};
+const KASUS='Desa Banyu Asri ada di tepi laut. Akhir-akhir ini siang makin panas, hujan datangnya nggak menentu, air laut sering masuk ke rumah warga (banjir rob), dan panen sebagian petani menurun. Pak Kepala Desa minta kamu dan timmu jadi **Tim Penasihat**: cari tahu penyebabnya dan kasih saran.';
+const NORMA=['**Satu orang bicara, yang lain dengerin.**','**Semua bersuara.** Nggak ada yang ketinggalan.','**Komentari idenya, bukan orangnya.**','**Selalu kasih alasan.** Tambahin "karena ...".','**Boleh salah.** Salah itu bagian dari belajar.'];
+const PERAN={
+ fas:{n:'Fasilitator diskusi',t:'Memastikan semua mendapat giliran.',p:['Menentukan siapa berbicara berikutnya.','Menyapa teman yang belum bicara: "Bagaimana pendapatmu?"','Menjaga waktu dan topik.'],k:'"Sekarang giliran ..." · "Ada yang mau menambahkan?"'},
+ pen:{n:'Penelaah informasi',t:'Memeriksa apakah pendapat sesuai bukti.',p:['Menanyakan "Apa buktinya?"','Memeriksa kartu informasi bila ada perbedaan pendapat.','Mengingatkan kata-kata penting (glosarium).'],k:'"Bukti dari kartu ...?" · "Apakah itu sesuai kartu?"'},
+ cat:{n:'Pencatat',t:'Menulis gagasan dan tanggapan kelompok.',p:['Mengisi catatan dan tombol pencatatan kontribusi.','Memberi tanda saat anggota berbagi, bertanya, atau menanggapi.','Membacakan catatan sebelum kesimpulan.'],k:'"Kucatat ya, ..." · "Bisa diulang?"'},
+ sim:{n:'Penyimpul dan penyaji',t:'Merangkum dan menyiapkan penyampaian.',p:['Merangkum pendapat semua anggota.','Menulis draf kesimpulan bersama teman.','Siap menyajikan (penyaji bisa siapa saja; semua harus siap).'],k:'"Jadi, kesimpulan kita ..." · "Sudah setuju semua?"'},
+ catsim:{n:'Pencatat + Penyimpul',t:'Menulis catatan dan merangkum kesimpulan (kelompok 3 orang).',p:['Mengisi catatan dan tombol pencatatan kontribusi.','Memberi tanda saat anggota berbagi, bertanya, atau menanggapi.','Merangkum pendapat semua anggota dan menulis draf kesimpulan.'],k:'"Kucatat ya, ..." · "Jadi, kesimpulan kita ..."'}
+};
+const KARTU={
+ A:{n:'Penyebab',q:'Dari mana gas rumah kaca bertambah?',c:'kA',b:['Gas rumah kaca (GRK) seperti **karbon dioksida (CO₂)**, **metana (CH₄)**, dan **dinitrogen oksida (N₂O)** bertambah karena kegiatan manusia:','- **Membakar bahan bakar fosil** (batu bara, minyak, gas) untuk listrik, kendaraan, dan pabrik melepas CO₂.','- **Menebang dan membakar hutan** mengurangi pohon yang menyerap CO₂ dan melepas karbon yang tersimpan.','- **Peternakan, sawah, dan sampah** menghasilkan metana; **pupuk** tertentu melepas N₂O.','Kata penting: bahan bakar fosil = bahan bakar dari sisa makhluk hidup purba.','_Sumber: IPCC (2023)._']},
+ B:{n:'Mekanisme',q:'Bagaimana efek rumah kaca bekerja?',c:'kB',b:['- Sinar matahari menembus atmosfer dan **memanaskan bumi**.','- Bumi melepas sebagian panas ke atas sebagai sinar inframerah.','- **GRK menahan sebagian panas** itu sehingga bumi tetap hangat. Efek **alami** ini perlu; tanpa itu bumi terlalu dingin untuk kehidupan.','- Bila GRK **bertambah**, panas yang tertahan juga bertambah, sehingga suhu rata-rata bumi naik. Inilah **pemanasan global**.','Rata-rata suhu permukaan global pada 2011–2020 sekitar 1,1 °C lebih tinggi daripada 1850–1900 (IPCC, 2023).']},
+ C:{n:'Dampak',q:'Apa akibat pemanasan global?',c:'kC',b:['- **Suhu naik**: gelombang panas lebih sering.','- **Es mencair dan air laut memuai** sehingga permukaan laut naik. Akibatnya banjir rob di pesisir.','- **Pola hujan berubah**: ada daerah lebih sering banjir, ada yang kekeringan.','- **Pangan dan ekosistem terganggu**: gagal panen, terumbu karang memutih.','- **Kesehatan** terpengaruh oleh panas ekstrem dan penyakit tertentu.','_Sumber: IPCC (2023)._']},
+ D:{n:'Upaya',q:'Apa yang bisa dilakukan?',c:'kD',b:['**Mitigasi** = mengurangi penyebab (menekan emisi GRK):','- Hemat listrik; gunakan energi terbarukan; naik angkutan umum atau sepeda.','- Menanam dan menjaga pohon; mengurangi sampah dan makanan terbuang.','**Adaptasi** = menyesuaikan diri dengan dampak:','- Membangun tanggul dan sistem peringatan dini banjir rob; membuat sumur resapan; memilih tanaman tahan kekeringan.','_Sumber: IPCC (2023)._']}
+};
+const BANTU={
+ 1:[['Berpendapat','"Menurut saya ..., karena ..."'],['Memberi bukti','"Bukti dari kartuku adalah ..."'],['Setuju','"Saya setuju dengan (nama) karena ..."'],['Berbeda','"Saya punya pendapat lain, yaitu ..., karena ..."'],['Bertanya','"Bisa dijelaskan lagi bagian ...?"'],['Menyimpulkan','"Jadi, kesimpulan kita adalah ..., karena ..."']],
+ 2:[['Berpendapat','"Menurut saya ... (alasan?)"'],['Bukti','"Bukti: ..."'],['Menanggapi','"Saya setuju / tidak setuju dengan (nama) karena ..."'],['Bertanya','"Pertanyaanku: ..."'],['Menyimpulkan','"Kesimpulan kita: ..."']],
+ 3:[['Pendapat','Pendapat + Alasan + Bukti'],['Tanggapan','Tanggapan + Alasan'],['Pertanyaan','Pertanyaan'],['Kesimpulan','Kesimpulan + Alasan'],['','Tulis kalimatmu sendiri.']]
+};
+const GLOS=[['Gas rumah kaca (GRK)','gas di atmosfer yang menahan sebagian panas bumi, misalnya CO₂ dan metana.'],['Bahan bakar fosil','bahan bakar dari sisa makhluk hidup purba: batu bara, minyak, gas.'],['Mitigasi','mengurangi penyebab pemanasan (menekan emisi GRK).'],['Adaptasi','menyesuaikan diri dengan dampak yang sudah atau akan terjadi.']];
+const DIALOG_BAD=[['A','Pasti gara-gara kendaraan. Sudah, tulis itu saja.'],['B','(diam)'],['C','Ya sudah.'],['A','Oke, selesai.']];
+const DIALOG_GOOD=[['A','Menurut saya penyebabnya kendaraan, karena mereka membakar bensin dan melepas CO₂.'],['Fasilitator','Bagaimana pendapatmu, B?'],['B','Saya punya bukti dari kartu B: gas menahan panas. Jadi saya setuju dengan A, tapi bertambahnya gas itu juga dari hutan yang ditebang.'],['C','Saya mau menanyakan, apakah itu ada di kartumu, B? Bisa dijelaskan lagi?'],['Penyimpul','Jadi kesimpulan kita ada dua penyebab, kendaraan dan hutan, karena keduanya menambah CO₂.']];
+const KES=['Apa **penyebab** utama kenaikan suhu bumi? (minimal 2, sebutkan kartu mana yang mendasarinya)','Jelaskan **rantai sebab-akibat** dari penyebab itu hingga banjir rob di Banyu Asri (minimal 4 langkah)','Sebutkan minimal **2 dampak** bagi Desa Banyu Asri','Usulkan minimal **2 upaya**: satu **mitigasi** dan satu **adaptasi**. Beri alasan.','Pendapat siapa yang kamu gunakan? (tulis nama dan kartunya)'];
+const SOAL=['Jelaskan dengan kalimatmu sendiri bagaimana efek rumah kaca terjadi, dan mengapa bertambahnya gas rumah kaca menjadi masalah.','Sebutkan **dua kegiatan manusia** yang menambah gas rumah kaca, lalu jelaskan bagaimana masing-masing menambah gas tersebut.','Susun **rantai sebab-akibat** (minimal 4 langkah) dari "pembakaran bahan bakar fosil" hingga "banjir rob makin sering di Desa Banyu Asri".','Rani mengusulkan membangun tanggul dan sistem peringatan dini banjir rob. Dodi mengusulkan mengurangi pemakaian listrik dari pembangkit batu bara. (a) Usulan mana yang termasuk **mitigasi** dan mana **adaptasi**? Jelaskan. (b) Pilih satu usulan yang menurutmu paling mendesak bagi Banyu Asri dan beri alasan.'];
+const KUNCI=['GRK menahan panas dari bumi; efek ini alami dan perlu; penambahan GRK membuat panas tertahan lebih banyak sehingga suhu naik.','Dua kegiatan tepat (mis. bahan bakar fosil, tebang hutan, peternakan, sampah) dengan mekanisme benar.','Minimal 4 langkah berurutan, mis. emisi CO₂ naik → panas tertahan lebih banyak → suhu naik → es mencair dan air laut memuai → permukaan laut naik → banjir rob.','Tanggul/peringatan dini = adaptasi; hemat listrik = mitigasi; keduanya dengan alasan, dan pilihan beralasan.'];
+const REF=['Kontribusi apa yang kuberikan hari ini? (pendapat, pertanyaan, bukti, atau tanggapan)','Apa alasan yang mendukung kontribusiku?','Apa yang membuatku sulit berbicara atau menanggapi? (boleh menulis "tidak ada")','Satu hal yang akan kuperbaiki di diskusi berikutnya','Seberapa baik tim kita berbagi kesempatan bicara?'];
+const TKEY=[['berbagi','Berbagi isi kartu'],['alasan','Memberi alasan/bukti'],['tanya','Bertanya'],['tanggap','Menanggapi']];
+const GURU_FASE=[
+ {f:1,k:'1',m:10,t:['Tulis pertanyaan pemantik di papan, bagikan akses web ke tiap kelompok.','Baca lima norma bersama. Katakan: "Yang dinilai bukan siapa paling banyak bicara, tetapi siapa yang memberi alasan dan mendengarkan."','Lihat sekilas tiket pikir beberapa siswa untuk gambaran awal.']},
+ {f:2,k:'2',m:10,t:['Jelaskan efek rumah kaca 3–4 menit memakai simulasi di layar atau gambar di papan.','Peragakan dua versi contoh dialog bersama satu siswa.','Perkenalkan lembar kalimat bantu (tingkat 1 untuk semua di awal).']},
+ {f:3,k:'3',m:5,t:['Kelompok berkumpul. Bagikan peran dan kartu sesuai hasil pembagian di tab Bagi kelompok (siswa tidak memilih sendiri).','Pastikan setiap siswa tahu tugasnya.']},
+ {f:4,k:'4a',m:25,t:['Ikuti urutan 4a (4\') → 4b (8\') → 4c (6\') → 4d (7\') dengan pewaktu.','Amati satu atau dua kelompok per tahap; catat di tab Pantau diskusi.','Jika ada siswa dominan, minta ia merangkum pendapat temannya. Jangan mengambil alih diskusi.']},
+ {f:5,k:'5',m:15,t:['Undi nomor 1–4 untuk menentukan penyaji; pilih 3–4 kelompok.','Kelompok lain menulis satu tanggapan.','Beri umpan balik pada isi, alasan, bukti, dan kerja sama.']},
+ {f:6,k:'6tes',m:15,t:['Tes individu 8 menit tanpa kartu informasi, refleksi 5 menit, 2 menit umpan balik dan tindak lanjut.','Jangan memotong fase 6 meskipun diskusi molor.']}
+];
+const PEMANDU=['"Apa buktinya?"','"Bagaimana pendapat anggota lain?"','"Kartu mana yang mendasari itu?"','"Siapa yang belum kita dengar?"'];
+const CONTOH_NAMA='Alya, T\nBima, S\nCitra, R\nDimas, T\nEka, S\nFarhan, R\nGita, T\nHadi, S\nIndah, R\nJoko, T\nKirana, S\nLuthfi, R';
+
+/* ============ STATE ============ */
+const KEY='semua-bersuara-v1';
+const S={g:newG(),t:{names:CONTOH_NAMA,groups:null,obs:{},tab:'bagi',skor:['','','','']},ui:{}};
+function newG(){return{ready:false,nama:'',n:4,members:[{nama:'',peran:'fas',kartu:'A',av:0,lv:1},{nama:'',peran:'pen',kartu:'B',av:1,lv:1},{nama:'',peran:'cat',kartu:'C',av:2,lv:1},{nama:'',peran:'sim',kartu:'D',av:3,lv:1}],fase:1,sub:{4:'a',6:'tes'},tiket:[],poin:[],ring:[],alas:[],tgp:[],kes:[],setuju:[],kt:[],tes:[],ref:[],tally:[],penyaji:null}}
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o.g)S.g=Object.assign(newG(),o.g);if(o.t)Object.assign(S.t,o.t)}}catch(e){}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({g:S.g,t:S.t}))}catch(e){}},250)}
+function get(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],S)}
+function set(path,val){const ks=path.split('.');let o=S;for(let i=0;i<ks.length-1;i++){const k=ks[i];if(o[k]==null)o[k]=/^\d+$/.test(ks[i+1])?[]:{};o=o[k]}o[ks[ks.length-1]]=val}
+
+/* ============ UTIL ============ */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|\s)_(.+?)_(?=\s|[.,;]|$)/g,'$1<em>$2</em>');
+const val=p=>esc(get(p)||'');
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const mm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const G=()=>S.g, N=()=>S.g.n;
+const mname=i=>(S.g.members[i]&&S.g.members[i].nama.trim())||('Anggota '+(i+1));
+const kartuList=k=>k==='BD'?['B','D']:[k];
+const kartuLabel=k=>kartuList(k).map(x=>'Kartu '+x+' ('+KARTU[x].n+')').join(' + ');
+function ta(path,ph,rows){return '<textarea data-bind="'+path+'" placeholder="'+esc(ph||'')+'" '+(rows?'rows="'+rows+'"':'')+'>'+val(path)+'</textarea>'}
+
+/* ============ PEWAKTU ============ */
+const timer={label:'',total:0,left:0,running:false,id:null};
+function setTimer(label,sec){timer.label=label;timer.total=sec;timer.left=sec;timer.running=false;clearInterval(timer.id);drawTimer()}
+function drawTimer(){
+  const bar=document.getElementById('timerbar');if(!bar)return;
+  bar.classList.toggle('on',S.ui.mode==='guru'||(S.ui.mode==='kelompok'&&S.g.ready));
+  document.getElementById('tlabel').textContent=timer.label;
+  const c=document.getElementById('tclock');c.textContent=mm(Math.max(0,timer.left));
+  c.className='tclock'+(timer.left<=0&&timer.total?' over':timer.left<=60&&timer.total?' low':'');
+  document.getElementById('tbtn').textContent=timer.running?'Jeda':(timer.left<timer.total&&timer.left>0?'Lanjut':'Mulai');
+}
+function tick(){if(timer.left>0)timer.left--;if(timer.left<=0){timer.running=false;clearInterval(timer.id)}drawTimer()}
+function timerToggle(){if(timer.running){timer.running=false;clearInterval(timer.id)}else{if(timer.left<=0)timer.left=timer.total;timer.running=true;timer.id=setInterval(tick,1000)}drawTimer()}
+function phaseKey(){const g=S.g;return g.fase===4?'4'+g.sub[4]:g.fase===6?'6'+g.sub[6]:String(g.fase)}
+function phaseLabel(){const g=S.g;const f=g.fase;return 'Fase '+f+(f===4?g.sub[4]:'')+' · '+(f===4||f===6?SUBJ[g.sub[f]]:JUDUL[f])}
+function applyPhaseTimer(){setTimer(phaseLabel(),DUR[phaseKey()])}
+
+/* ============ KOMPONEN ============ */
+const AVC=['#FF6B3D','#2FB67C','#2F80ED','#FFC300','#8E5CF2','#FF4F8B','#16B1C9','#F28C28'];
+const AVN=['Bintang','Daun','Ombak','Surya','Bulan','Api','Awan','Bunga'];
+const AVI=['<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>','<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>','<path fill="none" d="M2 9c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 15c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/>','<circle cx="12" cy="12" r="4"/><path fill="none" d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>','<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>','<path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/>','<circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="12" cy="12" r="2.6"/>'];
+const avOf=i=>{const m=S.g.members[i];return m&&m.av!=null?m.av:i};
+const avHTML=(a,cls)=>'<span class="av '+(cls||'')+'" style="background:'+AVC[a]+'" title="'+AVN[a]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+AVI[a]+'</svg></span>';
+const mchip=i=>'<span class="who">'+avHTML(avOf(i))+'<span>'+esc(mname(i))+'</span></span>';
+const lvOf=i=>(S.g.members[i]&&S.g.members[i].lv)||1;
+const LVN={1:'Banyak bantuan',2:'Sedikit bantuan',3:'Mandiri'};
+const bmember=()=>S.ui.bantuM!=null?S.ui.bantuM%S.g.n:(S.ui.turn||0)%S.g.n;
+const phrHTML=lv=>'<ul class="phr">'+BANTU[lv].map(([a,b])=>'<li>'+(a?'<b>'+esc(a)+':</b> ':'')+esc(b)+'</li>').join('')+'</ul>';
+
+function kartuHTML(k){const d=KARTU[k];let out='',inList=false;
+  d.b.forEach(l=>{if(l.startsWith('- ')){if(!inList){out+='<ul>';inList=true}out+='<li>'+fmt(l.slice(2))+'</li>'}else{if(inList){out+='</ul>';inList=false}out+='<p>'+fmt(l)+'</p>'}});
+  if(inList)out+='</ul>';
+  return '<div class="kartu '+d.c+'"><h3><span class="kunci">'+k+'</span>'+esc(d.n)+'</h3><p class="small muted" style="margin-top:0">'+esc(d.q)+'</p>'+out+'</div>'}
+function peranHTML(p){const d=PERAN[p];return '<div class="kartu kR"><h3>'+esc(d.n)+'</h3><p><strong>Tugasmu:</strong> '+esc(d.t)+'</p><ul>'+d.p.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="small muted">Kalimat: '+esc(d.k)+'</p></div>'}
+function tallyHTML(root,names,o){o=o||{};
+  const rows=names.map((nm,m)=>({nm,m,tot:TKEY.reduce((a,[k])=>a+(+get(root+'.'+m+'.'+k)||0),0)}));
+  const max=Math.max(1,...rows.map(r=>r.tot)),sum=rows.reduce((a,r)=>a+r.tot,0),min=Math.min(...rows.map(r=>r.tot));
+  let status,cls='info';
+  if(o.kid){
+    const reach=rows.filter(r=>r.tot>=2).length,none=rows.filter(r=>r.tot===0).map(r=>r.nm);
+    if(sum===0)status='Belum ada bintang. Mulai dari yang paling siap!';
+    else if(none.length){status='Ayo sapa '+none.join(' dan ')+'. Belum dapat bintang.';cls=''}
+    else if(reach===rows.length){status='Keren! Semua sudah bersuara. Tim kalian kompak.';cls='ok'}
+    else status='Target tim: setiap orang minimal 2 bintang. Baru '+reach+' dari '+rows.length+'.';
+  }else{
+    status='Belum ada catatan.';
+    if(sum>0){if(min===0){status='Belum merata: '+rows.filter(r=>r.tot===0).map(r=>r.nm).join(', ')+' belum tercatat. Sapa dan beri giliran.';cls=''}else if(min/max>=0.5){status='Cukup merata. Pertahankan, dan pastikan alasan ikut muncul.';cls='ok'}else{status='Belum merata. Beri kesempatan lebih pada anggota yang catatannya paling sedikit.';cls=''}}
+  }
+  const head=o.kid?'<div class="stars"><i>★</i> '+sum+' Bintang Suara</div><p class="small muted" style="margin:2px 0 8px">Satu bintang tiap kali ada yang bercerita, memberi alasan, bertanya, atau menanggapi. Pencatat yang menekan +.</p>':'';
+  return head+'<div class="tablewrap"><table class="tally"><thead><tr><th>Anggota</th>'+TKEY.map(([k,l])=>'<th>'+l+'</th>').join('')+'<th>'+(o.kid?'★':'Sebaran')+'</th></tr></thead><tbody>'+
+   rows.map(r=>'<tr><td>'+(o.kid?mchip(r.m):esc(r.nm))+'</td>'+TKEY.map(([k,l])=>{const p=root+'.'+r.m+'.'+k;return '<td><span class="cnt"><button data-act="inc" data-path="'+p+'" data-d="-1" aria-label="Kurangi '+l+' '+esc(r.nm)+'">−</button><output>'+(+get(p)||0)+'</output><button data-act="inc" data-path="'+p+'" data-d="1" aria-label="Tambah '+l+' '+esc(r.nm)+'">+</button></span></td>'}).join('')+'<td><div class="bar"><i style="width:'+Math.round(r.tot/max*100)+'%"></i></div></td></tr>').join('')+
+   '</tbody></table></div><div class="notice '+cls+'" style="margin-top:10px">'+esc(status)+(o.kid?'':' <span class="muted">(Petunjuk cepat, bukan nilai.)</span>')+'</div>'}
+function memberPicker(key,label){const cur=S.ui[key]||0;
+  return '<div class="subtabs" role="group" aria-label="'+label+'">'+Array.from({length:N()},(_,i)=>'<button data-act="pick" data-key="'+key+'" data-m="'+i+'" aria-current="'+(i===cur)+'">'+avHTML(avOf(i))+esc(mname(i))+'</button>').join('')+'</div>'}
+function copyBox(id,text){return '<textarea class="copybox" id="'+id+'" readonly>'+esc(text)+'</textarea><div class="row" style="margin-top:8px"><button class="btn sm pri" data-act="copy" data-target="'+id+'">Salin teks</button><span class="small muted" id="'+id+'-msg"></span></div>'}
+
+/* ============ BERANDA ============ */
+function viewHome(){return `
+<section class="hero">
+  <div class="scene" aria-hidden="true"><svg viewBox="0 0 600 230">
+    <rect width="600" height="230" fill="var(--sky)"/>
+    <circle cx="505" cy="52" r="26" fill="var(--sun)" stroke="#1D2B3A" stroke-width="3"/>
+    <g fill="#fff" stroke="#1D2B3A" stroke-width="3"><ellipse cx="120" cy="52" rx="42" ry="15"/><ellipse cx="150" cy="40" rx="26" ry="14"/><ellipse cx="330" cy="76" rx="34" ry="11"/></g>
+    <rect y="150" width="600" height="80" fill="var(--sea)"/>
+    <path d="M0 150c25-12 50 12 75 0s50 12 75 0 50 12 75 0 50 12 75 0 50 12 75 0 50 12 75 0 50 12 75 0" fill="var(--sea)" stroke="#1D2B3A" stroke-width="3"/>
+    <rect x="0" y="150" width="130" height="80" fill="var(--sand)" stroke="#1D2B3A" stroke-width="3"/>
+    <g stroke="#1D2B3A" stroke-width="3" stroke-linejoin="round"><rect x="190" y="104" width="62" height="46" fill="#fff"/><path d="M182 106l39-34 39 34z" fill="var(--roof)"/><rect x="212" y="122" width="18" height="28" fill="var(--sun)"/>
+    <rect x="320" y="112" width="52" height="38" fill="#fff"/><path d="M312 114l34-28 34 28z" fill="var(--roof)"/><rect x="339" y="128" width="14" height="22" fill="var(--sun)"/></g>
+    <path d="M60 150c0-30 4-52 14-76" fill="none" stroke="#1D2B3A" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#2FB67C" stroke="#1D2B3A" stroke-width="3" stroke-linejoin="round"><path d="M74 74c-20-4-34 4-42 18 18-8 30-8 42-18z"/><path d="M74 74c18-8 34-4 44 8-18-2-32-2-44-8z"/><path d="M74 74c-6-18 2-30 14-38 0 16-4 28-14 38z"/></g>
+    <path d="M10 196c30-10 50 10 80 0M410 190c28-10 50 10 80 0M300 206c22-8 40 8 64 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </svg></div>
+  <div class="stack">
+    <span class="tag">Prototipe · belum diuji coba di kelas</span>
+    <h1>Selamatkan Desa Banyu Asri!</h1>
+    <p class="lead">Desa ini makin panas dan sering kebanjiran. Kamu dan timmu jadi <strong>Tim Penasihat</strong>. Tiap orang pegang satu kartu rahasia. Misi baru selesai kalau semua petunjuk digabung, jadi suara kamu dibutuhkan.</p>
+  </div>
+</section>
+<section class="grid2" style="margin-top:22px">
+  <a class="panel entry" href="#kelompok"><h2>Kami satu tim</h2><p>Pilih avatar, ambil kartu rahasia, gantian cerita, kumpulkan Bintang Suara.</p><span class="btn pri" style="align-self:flex-start">Mulai misi</span></a>
+  <a class="panel entry" href="#guru"><h2>Aku guru</h2><p>Bagi tim, acak peran dan kartu, jalankan pewaktu, pantau siapa yang sudah bersuara.</p><span class="btn" style="align-self:flex-start">Buka ruang guru</span></a>
+</section>
+<section class="panel soft stack" style="margin-top:22px">
+  <h3>Cara mainnya</h3>
+  <ol class="steps">
+    <li><span><strong>Baca kartu rahasiamu.</strong> Cuma kamu yang tahu isinya, sampai kamu menceritakannya.</span></li>
+    <li><span><strong>Gantian cerita.</strong> Pakai kalimat bantu kalau bingung mulai dari mana.</span></li>
+    <li><span><strong>Saling tanggapi.</strong> Setuju atau beda pendapat boleh, asal ada alasan.</span></li>
+    <li><span><strong>Tulis saran tim,</strong> lalu presentasi. Penyajinya diundi, jadi semua harus siap.</span></li>
+  </ol>
+</section>
+<p class="foot">Isi kartu disederhanakan dari IPCC (2023). Desa Banyu Asri cuma cerita fiktif untuk latihan. Jawaban tersimpan hanya di perangkat ini dan tidak dikirim ke mana pun. Dikembangkan untuk UAS Kajian Iklim Pembelajaran, Teknologi Pendidikan, Universitas Negeri Malang.</p>`}
+
+/* ============ GURU ============ */
+function viewGuru(){
+  const tabs=[['bagi','Bagi kelompok'],['jalan','Jalannya pelajaran'],['pantau','Pantau diskusi'],['nilai','Skor tes']];
+  const tab=S.t.tab||'bagi';
+  let body='';
+  if(tab==='bagi')body=guruBagi();else if(tab==='jalan')body=guruJalan();else if(tab==='pantau')body=guruPantau();else body=guruNilai();
+  return '<h2 style="margin-top:6px">Ruang guru</h2><div class="tabs" role="tablist">'+tabs.map(([k,l])=>'<button role="tab" data-act="tab" data-tab="'+k+'" aria-current="'+(tab===k)+'">'+l+'</button>').join('')+'</div>'+body}
+function guruBagi(){
+  const gr=S.t.groups;
+  let out='<div class="panel stack"><div><label class="f" for="names">Daftar siswa (satu nama per baris, boleh tambah koma lalu T, S, atau R untuk kemampuan lebih tinggi, sedang, atau lebih rendah)</label><textarea id="names" data-bind="t.names" rows="9" style="min-height:180px">'+val('t.names')+'</textarea><p class="small muted">Daftar di atas hanya contoh. Ganti dengan daftar kelasmu. Kelompok dibentuk 4 orang dengan campuran level; sisa dibagi menjadi kelompok 3 orang, tidak pernah 5.</p></div>'+
+   (S.ui.bagiErr?'<div class="notice">'+esc(S.ui.bagiErr)+'</div>':'')+
+   '<div class="row"><button class="btn pri" data-act="bagi">'+(gr?'Acak ulang':'Buat kelompok')+'</button></div></div>';
+  if(gr){
+    out+='<div class="grid2" style="margin-top:16px">'+gr.map((g,gi)=>{
+      const levels=new Set(g.map(p=>p.level));
+      return '<div class="panel"><h3>Kelompok '+(gi+1)+' <span class="small muted">· '+g.length+' orang</span></h3>'+(levels.size<2?'<p class="small" style="color:var(--warn)">Semua anggota level sama. Tukar satu orang dengan kelompok lain.</p>':'')+
+       '<div class="tablewrap"><table class="tally"><tbody>'+g.map(p=>'<tr><td>'+esc(p.nama)+' <span class="chip '+p.level+'">'+p.level+'</span></td><td style="text-align:left">'+esc(PERAN[p.peran].n)+'</td><td style="text-align:left">'+esc(kartuList(p.kartu).join(' + '))+'</td></tr>').join('')+'</tbody></table></div></div>'}).join('')+'</div>'+
+     '<div class="panel" style="margin-top:16px"><h3>Salin pembagian</h3>'+copyBox('bagi-text',groupsText(gr))+'</div>';
+  }
+  return out}
+function groupsText(gr){return gr.map((g,i)=>'Kelompok '+(i+1)+'\n'+g.map(p=>'- '+p.nama+' ('+p.level+') · '+PERAN[p.peran].n+' · Kartu '+kartuList(p.kartu).join('+')).join('\n')).join('\n\n')}
+function bagi(){
+  const ppl=S.t.names.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [n,lv]=l.split(',').map(s=>s.trim());const L=(lv||'S').toUpperCase();return{nama:n,level:['T','S','R'].includes(L)?L:'S'}});
+  if(ppl.length<6){S.ui.bagiErr='Minimal 6 siswa agar setiap kelompok berisi 3 atau 4 orang.';return}
+  S.ui.bagiErr='';
+  const g=Math.ceil(ppl.length/4),ord={T:0,S:1,R:2};
+  const sorted=shuffle(ppl).sort((a,b)=>ord[a.level]-ord[b.level]);
+  const groups=Array.from({length:g},()=>[]);
+  sorted.forEach((p,i)=>{const row=Math.floor(i/g);let col=i%g;if(row%2)col=g-1-col;groups[col].push(p)});
+  S.t.groups=groups.map(arr=>{
+    const roles=shuffle(arr.length===4?['fas','pen','cat','sim']:['fas','pen','catsim']);
+    const cards=shuffle(arr.length===4?['A','B','C','D']:['A','BD','C']);
+    return shuffle(arr).map((p,i)=>({...p,peran:roles[i],kartu:cards[i]}))});
+  S.t.obs={};save()}
+function guruJalan(){
+  return '<div class="notice info">Tekan <b>Pakai pewaktu</b> pada fase yang sedang berjalan. Pewaktu tampil di bagian atas layar.</div><div class="stack" style="margin-top:14px">'+GURU_FASE.map(x=>{
+   const subs=x.f===4?' <span class="small muted">4a 4\' · 4b 8\' · 4c 6\' · 4d 7\'</span>':x.f===6?' <span class="small muted">tes 8\' · refleksi 5\' · tindak lanjut 2\'</span>':'';
+   return '<div class="panel"><div class="row" style="justify-content:space-between"><h3>Fase '+x.f+' · '+JUDUL[x.f]+' <span class="small muted">('+x.m+' menit)</span>'+subs+'</h3><button class="btn sm pri" data-act="set-timer" data-label="Fase '+x.f+' · '+JUDUL[x.f]+'" data-sec="'+DUR[x.k]+'">Pakai pewaktu</button></div><ul>'+x.t.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'}).join('')+
+   '<div class="panel soft"><h3>Pertanyaan pemandu</h3><p class="muted small">Ajukan kepada kelompok tanpa mengambil alih diskusi.</p><ul>'+PEMANDU.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div></div>'}
+function guruPantau(){
+  const gr=S.t.groups;
+  if(!gr)return '<div class="notice">Buat kelompok dulu di tab Bagi kelompok, lalu pantau satu atau dua kelompok per tahap.</div>';
+  const gi=Math.min(+(S.ui.obsG||0),gr.length-1);
+  return '<div class="panel stack"><div><label class="f" for="obsg">Kelompok yang diamati</label><select id="obsg" data-bind="ui.obsG" data-render="1">'+gr.map((g,i)=>'<option value="'+i+'" '+(i===gi?'selected':'')+'>Kelompok '+(i+1)+'</option>').join('')+'</select></div><p class="small muted">Ketuk + setiap kali anggota berbagi isi kartu, memberi alasan atau bukti, bertanya, atau menanggapi. Selaras dengan lembar observasi pada instrumen evaluasi.</p>'+tallyHTML('t.obs.'+gi,gr[gi].map(p=>p.nama))+'</div>'}
+function guruNilai(){
+  const sk=S.t.skor.map(v=>v===''?null:+v),done=sk.every(v=>v!==null),sum=sk.reduce((a,v)=>a+(v||0),0);
+  return '<div class="panel stack"><p class="muted">Masukkan skor 0–3 tiap soal untuk satu siswa. Nilai = (jumlah skor ÷ 12) × 100. Tuntas bila nilai ≥ 75 (jumlah skor ≥ 9). Tiap soal tercapai bila skor ≥ 2.</p>'+
+   '<div class="grid3">'+KUNCI.map((k,i)=>'<div><label class="f" for="sk'+i+'">Soal '+(i+1)+'</label><select id="sk'+i+'" data-bind="t.skor.'+i+'" data-render="1"><option value="">Pilih skor</option>'+[0,1,2,3].map(v=>'<option value="'+v+'" '+(S.t.skor[i]===String(v)?'selected':'')+'>'+v+'</option>').join('')+'</select></div>').join('')+'</div>'+
+   (done?'<div class="notice '+(sum>=9?'ok':'')+'"><b>Nilai '+Math.round(sum/12*100)+'</b> · jumlah skor '+sum+' dari 12 · '+(sum>=9?'tuntas':'belum tuntas')+'. Soal tercapai: '+sk.map((v,i)=>v>=2?(i+1):null).filter(Boolean).join(', ')+(sk.every(v=>v<2)?'tidak ada':'')+'.</div>':'<div class="notice info">Isi keempat skor untuk melihat nilai.</div>')+
+   '<button class="btn sm" data-act="skor-reset" style="align-self:flex-start">Kosongkan skor</button></div>'+
+   '<div class="panel" style="margin-top:14px"><h3>Kunci skor 3</h3><ol>'+KUNCI.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ol><p class="small muted">Rubrik lengkap skor 0–3 ada pada lampiran instrumen evaluasi.</p></div>'}
+
+/* ============ KELOMPOK ============ */
+function viewKel(){
+  const g=S.g;
+  if(!g.ready)return kelSetup();
+  const st='<div class="stepper" role="tablist" aria-label="Fase">'+[1,2,3,4,5,6].map(f=>'<button role="tab" data-act="fase" data-f="'+f+'" '+(g.fase===f?'aria-current="step"':'')+'><b>FASE '+f+'</b><span>'+JUDUL[f]+'</span></button>').join('')+'</div>';
+  let sub='';
+  if(g.fase===4)sub='<div class="subtabs">'+['a','b','c','d'].map(s=>'<button data-act="sub" data-f="4" data-s="'+s+'" aria-current="'+(g.sub[4]===s)+'">4'+s+' · '+SUBJ[s]+'</button>').join('')+'</div>';
+  if(g.fase===6)sub='<div class="subtabs">'+['tes','ref','end'].map(s=>'<button data-act="sub" data-f="6" data-s="'+s+'" aria-current="'+(g.sub[6]===s)+'">'+SUBJ[s]+'</button>').join('')+'</div>';
+  const fn={1:f1,2:f2,3:f3,4:f4,5:f5,6:f6}[g.fase];
+  const nav='<div class="row" style="margin-top:22px;justify-content:space-between">'+(g.fase>1?'<button class="btn" data-act="fase" data-f="'+(g.fase-1)+'">← Kembali</button>':'<span></span>')+(g.fase<6?'<button class="btn pri" data-act="fase" data-f="'+(g.fase+1)+'">Lanjut: '+JUDUL[g.fase+1]+' →</button>':'')+'</div>';
+  const reset='<div class="foot"><span>'+esc(g.nama||'Tim kalian')+' · jawaban tersimpan di perangkat ini.</span> '+(S.ui.confirmReset?'<button class="btn sm" style="border-color:var(--warn);color:var(--warn)" data-act="reset-kel">Klik lagi untuk menghapus semua jawaban</button>':'<button class="btn sm" data-act="ask-reset">Mulai tim baru</button>')+'</div>';
+  return st+sub+'<div class="stack">'+fn()+'</div>'+nav+reset}
+function kelSetup(){
+  const g=S.g,n=g.n;
+  const pOpts=n===4?['fas','pen','cat','sim']:['fas','pen','catsim'];
+  const kOpts=n===4?['A','B','C','D']:['A','BD','C'];
+  const used=k=>g.members.slice(0,n).map(m=>m[k]);
+  const dupP=new Set(used('peran')).size<n,dupK=new Set(used('kartu')).size<n;
+  return `<h2 style="margin-top:6px">Bentuk Tim Penasihat</h2><div class="panel stack">
+  <div class="fgrid"><div><label class="f" for="gn">Nama tim</label><input type="text" id="gn" data-bind="g.nama" value="${val('g.nama')}" placeholder="mis. Tim Ombak"></div>
+  <div><span style="font-weight:800;font-size:.95rem;display:block;margin-bottom:4px">Berapa orang?</span><div class="subtabs" style="margin:0"><button data-act="setn" data-n="4" aria-current="${n===4}">4 orang</button><button data-act="setn" data-n="3" aria-current="${n===3}">3 orang</button></div></div></div>
+  <p class="small muted">Peran dan kartu rahasia dibagi oleh gurumu. Pilih avatar dan tulis nama panggilanmu.</p>
+  ${g.members.slice(0,n).map((m,i)=>`<div class="panel soft stack"><div class="who">${avHTML(avOf(i),'big')}<strong>Anggota ${i+1}</strong></div>
+   <div class="fgrid"><div><label class="f" for="mn${i}">Nama panggilan</label><input type="text" id="mn${i}" data-bind="g.members.${i}.nama" value="${esc(m.nama)}"></div>
+   <div><label class="f" for="mp${i}">Peran</label><select id="mp${i}" data-bind="g.members.${i}.peran" data-render="1">${pOpts.map(p=>`<option value="${p}" ${m.peran===p?'selected':''}>${esc(PERAN[p].n)}</option>`).join('')}</select></div>
+   <div><label class="f" for="mk${i}">Kartu rahasia</label><select id="mk${i}" data-bind="g.members.${i}.kartu" data-render="1">${kOpts.map(k=>`<option value="${k}" ${m.kartu===k?'selected':''}>${k==='BD'?'B + D':'Kartu '+k+' · '+KARTU[k].n}</option>`).join('')}</select></div></div>
+   <div><span style="font-weight:800;font-size:.95rem">Avatar</span><div class="avpick" role="group" aria-label="Avatar anggota ${i+1}">${AVC.map((c,a)=>`<button data-act="pick-av" data-m="${i}" data-a="${a}" aria-pressed="${avOf(i)===a}" aria-label="${AVN[a]}">${avHTML(a)}</button>`).join('')}</div></div></div>`).join('')}
+  ${dupP||dupK?'<div class="notice">Setiap anggota perlu peran dan kartu yang berbeda.</div>':''}
+  ${n===3?'<div class="notice info">Tim 3 orang: pencatat dan penyimpul digabung, dan satu anggota memegang dua kartu (B dan D).</div>':''}
+  <div class="row"><button class="btn" data-act="acak-kel">Acak peran dan kartu</button><button class="btn pri" data-act="mulai" ${dupP||dupK?'disabled':''}>Mulai misi</button></div>
+  ${S.ui.setupErr?'<div class="notice">Isi nama panggilan semua anggota dulu.</div>':''}</div>`}
+
+function f1(){return `<div class="panel stack"><h2>Misi: Selamatkan Banyu Asri</h2><p class="big">${fmt(KASUS)}</p><div class="notice info"><b>Pertanyaan misi:</b> menurutmu, apa penyebab semua yang dialami warga Banyu Asri?</div></div>
+ <div class="panel"><h3>Aturan main tim</h3><ol>${NORMA.map(x=>'<li>'+fmt(x)+'</li>').join('')}</ol></div>
+ <div class="panel stack"><h3>Tebakanmu dulu!</h3><p class="muted small">Tulis 1–2 kalimat sendiri-sendiri. Belum yakin juga nggak apa-apa. Gantian pakai perangkat ini.</p><div class="grid2">${Array.from({length:N()},(_,i)=>`<div><label class="f" for="tk${i}">${mchip(i)}</label>${ta('g.tiket.'+i,'Menurutku penyebabnya ...',3).replace('<textarea','<textarea id="tk'+i+'"')}</div>`).join('')}</div></div>`}
+
+const TAHAN={1:2,2:4,3:5};
+function simText(l){const t=TAHAN[l];return 'Dari 6 panas yang dilepas bumi, <b>'+t+' tertahan</b> gas dan dipantulkan kembali, <b>'+(6-t)+' lolos</b> ke angkasa. '+(l===1?'Inilah efek rumah kaca alami: bumi tetap hangat.':l===2?'Panas yang tertahan bertambah, suhu rata-rata bumi naik.':'Makin banyak panas tertahan, pemanasan global makin kuat.')}
+function arrow(x,y1,y2,cls,sw){const up=y2<y1,h=7,d=up?1:-1;return '<g class="'+cls+'"><line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+(y2+d*h*0.6)+'" stroke-width="'+(sw||2.4)+'" stroke-linecap="round"/><path d="M'+(x-5)+' '+(y2+d*h)+' L'+x+' '+y2+' L'+(x+5)+' '+(y2+d*h)+' Z" stroke="none"/></g>'}
+function simSVG(l){
+  const t=TAHAN[l],dots=[14,24,36][l-1];let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  let s='<svg viewBox="0 0 320 210" role="img" aria-label="Ilustrasi: matahari memanaskan bumi, sebagian panas tertahan gas rumah kaca"><rect x="0" y="82" width="320" height="30" class="layer"/>';
+  for(let i=0;i<dots;i++)s+='<circle class="gasdot" cx="'+(8+rnd()*304).toFixed(1)+'" cy="'+(86+rnd()*22).toFixed(1)+'" r="2.6"/>';
+  s+='<circle cx="276" cy="26" r="15" fill="var(--sun)"/>';
+  [236,262,288].forEach(x=>{s+=arrow(x,52,142,'sunl',2)});
+  s+='<rect x="0" y="150" width="320" height="60" fill="var(--ground)"/><rect x="0" y="186" width="320" height="24" fill="var(--sea)"/>';
+  for(let i=0;i<6;i++){const x=24+i*30;if(i<t){s+=arrow(x,146,116,'heat');s+=arrow(x+10,116,140,'back',2)}else s+=arrow(x,146,12,'heat')}
+  s+='<text x="8" y="76" font-size="10" fill="var(--muted)">Gas rumah kaca</text><text x="8" y="168" font-size="10" fill="#fff">Bumi</text></svg>';return s}
+
+
+function f2(){
+  const lv=+S.ui.gas||1;
+  return `<div class="panel sim stack"><h2>Gimana sih efek rumah kaca?</h2>
+  <div id="simbox">${simSVG(lv)}</div>
+  <div><label class="f" for="gas">Geser untuk menambah gas rumah kaca di atmosfer</label><input type="range" id="gas" min="1" max="3" step="1" value="${lv}" data-act="gas" aria-describedby="simtxt"><div class="row small muted" style="justify-content:space-between"><span>Alami</span><span>Bertambah</span><span>Jauh lebih banyak</span></div></div>
+  <p id="simtxt" aria-live="polite">${simText(lv)}</p><p class="small muted">Ini gambar sederhana, bukan data pengukuran. Panas bumi digambarkan sebagai 6 anak panah.</p></div>
+  <div class="panel"><h3>Istilah penting</h3><dl style="margin:6px 0">${GLOS.map(([a,b])=>`<dt style="font-weight:800">${esc(a)}</dt><dd style="margin:0 0 6px">${esc(b)}</dd>`).join('')}</dl></div>
+  <div class="panel stack"><h3>Bandingkan dua obrolan ini</h3><div class="grid2"><div class="dialog"><b style="color:var(--warn)">Obrolan kurang oke</b>${DIALOG_BAD.map(([a,t])=>`<div class="bub bad"><b>${a}:</b> ${esc(t)}</div>`).join('')}</div><div class="dialog"><b style="color:var(--ok)">Obrolan oke</b>${DIALOG_GOOD.map(([a,t])=>`<div class="bub good"><b>${a}:</b> ${esc(t)}</div>`).join('')}</div></div>
+  <p class="muted small">Coba cari bedanya. Di obrolan oke ada alasan, bukti dari kartu, pertanyaan, dan semua dapat giliran. Tombol <b>Kalimat bantu</b> di pojok kanan bawah bisa kamu buka kapan saja.</p></div>`}
+function f3(){const n=N();return `<div class="notice info">Ini peran dan kartu rahasia kalian. Isi kartu cuma boleh dibuka pemiliknya di Fase 4a.</div>
+ <div class="grid2">${Array.from({length:n},(_,i)=>{const m=S.g.members[i];return `<div class="panel stack"><h3>${mchip(i)}</h3><span class="chip">${esc(kartuLabel(m.kartu))}</span>${peranHTML(m.peran)}</div>`}).join('')}</div>`}
+
+function f4(){const s=S.g.sub[4];return {a:f4a,b:f4b,c:f4c,d:f4d}[s]()}
+function f4a(){
+  const n=N(),op=S.ui.open;
+  return `<div class="notice info"><b>4a · Baca petunjukmu.</b> Saat kartu terbuka, cuma pemiliknya yang boleh lihat layar. Tutup dulu sebelum perangkat dioper ke teman.</div>
+  <div class="grid3">${Array.from({length:n},(_,i)=>`<button class="btn ${op===i?'pri':''}" data-act="open-kartu" data-m="${i}" ${op!=null&&op!==i?'disabled':''}>${avHTML(avOf(i))} ${op===i?'Terbuka: ':'Buka kartu '}${esc(mname(i))}</button>`).join('')}</div>
+  ${op!=null?`<div class="panel stack"><div class="row" style="justify-content:space-between"><h3>Hai, ${esc(mname(op))}! Ini petunjuk rahasiamu.</h3><button class="btn sm" data-act="close-kartu">Tutup kartu</button></div>
+   <div class="grid2">${kartuList(S.g.members[op].kartu).map(k=>kartuHTML(k)).join('')}</div>
+   <div class="grid3"><div><label class="f" for="p1">Hal penting 1</label>${ta('g.poin.'+op+'.0','',3).replace('<textarea','<textarea id="p1"')}</div><div><label class="f" for="p2">Hal penting 2</label>${ta('g.poin.'+op+'.1','',3).replace('<textarea','<textarea id="p2"')}</div><div><label class="f" for="p3">Pertanyaanku</label>${ta('g.poin.'+op+'.2','',3).replace('<textarea','<textarea id="p3"')}</div></div></div>`:'<div class="panel soft muted">Pilih namamu untuk membuka kartu.</div>'}`}
+function f4b(){
+  const n=n_(),t=(S.ui.turn||0)%n,m=S.g.members[t],lv=lvOf(t);
+  return `<div class="notice info"><b>4b · Gantian cerita.</b> Satu per satu, ceritakan isi kartumu dan pendapatmu. Pencatat menulis dan memberi bintang.</div>
+  <div class="turn">${avHTML(avOf(t),'big')}<div><small>Sekarang giliran</small><b>${esc(mname(t))}</b><small>${esc(kartuLabel(m.kartu))}</small></div><button class="btn" data-act="turn-next">Giliran berikutnya →</button></div>
+  <div class="panel stack"><h3>Bantuan kalimat untuk ${esc(mname(t))}</h3><p class="small muted">Pilih seberapa banyak bantuan yang kamu mau. Boleh turun tingkat kalau sudah lancar.</p><div class="lv" role="group">${[1,2,3].map(l=>`<button data-act="level" data-m="${t}" data-l="${l}" aria-current="${lv===l}">${LVN[l]}</button>`).join('')}</div>${phrHTML(lv)}</div>
+  <div class="grid2">${Array.from({length:n},(_,i)=>`<div class="panel member stack ${i===t?'now':''}"><h3>${mchip(i)} <span class="chip">${esc(kartuList(S.g.members[i].kartu).join(' + '))}</span></h3><div><label class="f" for="rg${i}">Ringkasan isi kartu dan pendapatnya</label>${ta('g.ring.'+i,'',3).replace('<textarea','<textarea id="rg'+i+'"')}</div><div><label class="f" for="al${i}">Alasan atau bukti yang disebut</label>${ta('g.alas.'+i,'',2).replace('<textarea','<textarea id="al'+i+'"')}</div></div>`).join('')}</div>
+  <div class="panel stack"><h3>Bintang Suara</h3>${tallyHTML('g.tally',Array.from({length:n},(_,i)=>mname(i)),{kid:true})}</div>`}
+const n_=()=>N();
+function f4c(){
+  const n=N();
+  return `<div class="notice info"><b>4c · Kasih tanggapan.</b> Tiap orang menanggapi satu pendapat teman, lengkap dengan alasan.</div>
+  <div class="grid2">${Array.from({length:n},(_,i)=>`<div class="panel stack"><h3>${mchip(i)}</h3><div><label class="f" for="tg${i}">Aku menanggapi</label><select id="tg${i}" data-bind="g.tgp.${i}.t" data-render="1"><option value="">Pilih teman</option>${Array.from({length:n},(_,j)=>j===i?'':`<option value="${j}" ${String(get('g.tgp.'+i+'.t'))===String(j)?'selected':''}>${esc(mname(j))}</option>`).join('')}</select></div><div><label class="f" for="ti${i}">Tanggapanku</label>${ta('g.tgp.'+i+'.i','',2).replace('<textarea','<textarea id="ti'+i+'"')}</div><div><label class="f" for="ta${i}">Alasanku</label>${ta('g.tgp.'+i+'.a','',2).replace('<textarea','<textarea id="ta'+i+'"')}</div></div>`).join('')}</div>
+  <div class="panel stack"><h3>Bintang Suara</h3>${tallyHTML('g.tally',Array.from({length:n},(_,i)=>mname(i)),{kid:true})}</div>`}
+function f4d(){
+  const n=N(),ok=Array.from({length:n},(_,i)=>!!get('g.setuju.'+i)).filter(Boolean).length;
+  return `<div class="notice info"><b>4d · Tulis jawaban tim.</b> Saran Tim Penasihat untuk Desa Banyu Asri, satu jawaban per tim.</div>
+  <div class="stack">${KES.map((q,i)=>`<div class="panel"><label class="f" for="ks${i}">${i+1}. ${fmt(q)}</label>${ta('g.kes.'+i,'',i===4?2:4).replace('<textarea','<textarea id="ks'+i+'"')}</div>`).join('')}</div>
+  <div class="panel stack"><h3>Janji tim</h3><p class="muted">Centang kalau kamu ikut menyusun jawaban ini dan <b>bisa menjelaskannya</b> sendiri.</p>${Array.from({length:n},(_,i)=>`<label class="row" style="min-height:46px"><input type="checkbox" data-bind="g.setuju.${i}" data-render="1" ${get('g.setuju.'+i)?'checked':''} style="width:24px;height:24px;accent-color:var(--accent)"> ${mchip(i)}</label>`).join('')}<div class="notice ${ok===n?'ok':''}">${ok} dari ${n} anggota sudah berjanji.</div></div>`}
+
+function f5(){
+  const n=N(),p=S.g.penyaji;
+  return `<div class="panel stack"><h2>Siapa yang maju?</h2><p class="muted">Tiap anggota punya nomor 1–${n} sesuai urutan. Penyaji diundi, jadi semua harus siap menjelaskan.</p>
+  <div class="undi" id="undi" aria-live="polite">${p==null?'?':(p+1)}</div><p style="text-align:center;margin:0" id="undiname">${p==null?'Tekan tombol untuk mengundi.':esc(mname(p))+' yang menyajikan!'}</p>
+  <div class="row" style="justify-content:center"><button class="btn pri" data-act="undi">${p==null?'Undi penyaji':'Undi ulang'}</button></div>
+  <p class="small muted" style="text-align:center">${Array.from({length:n},(_,i)=>(i+1)+' = '+esc(mname(i))).join(' · ')}</p></div>
+  <div class="panel stack"><h3>Bahan presentasi: saran tim</h3>${KES.slice(0,4).map((q,i)=>`<div><b>${i+1}.</b> ${S.g.kes[i]?esc(S.g.kes[i]).replace(/\n/g,'<br>'):'<span class="muted">Belum diisi (Fase 4d).</span>'}</div>`).join('')}</div>
+  <div class="panel stack"><h3>Tanggapan untuk tim yang maju</h3><p class="muted small">Dengarkan, lalu tulis 1–2 kalimat: "Tim ... Aku setuju / ingin bertanya tentang ... karena ..."</p><div class="grid2">${Array.from({length:n},(_,i)=>`<div><label class="f" for="kt${i}">${mchip(i)}</label>${ta('g.kt.'+i,'Tim ... aku setuju / ingin bertanya tentang ... karena ...',3).replace('<textarea','<textarea id="kt'+i+'"')}</div>`).join('')}</div></div>`}
+
+function f6(){const s=S.g.sub[6];return s==='tes'?f6tes():s==='ref'?f6ref():f6end()}
+function f6tes(){const m=S.ui.tesM||0;
+  return `<div class="notice"><b>Tes sendiri · 8 menit.</b> Semangat, ${esc(mname(m))}! Kerjakan sendiri tanpa buka kartu dan tanpa kalimat bantu. Gantian pakai perangkat ini, atau kerjakan di kertas kalau perangkat terbatas.</div>${memberPicker('tesM','Siapa mengerjakan')}
+  <div class="stack">${SOAL.map((q,i)=>`<div class="panel"><label class="f" for="so${i}">Soal ${i+1}</label><p style="margin:0 0 8px">${fmt(q)}</p>${ta('g.tes.'+m+'.'+i,'Jawabanku...',4).replace('<textarea','<textarea id="so'+i+'"')}</div>`).join('')}</div>`}
+function f6ref(){const m=S.ui.refM||0;
+  return `<div class="notice info"><b>Cerita pengalamanmu · 5 menit.</b> Jawab jujur, ini buat kamu sendiri.</div>${memberPicker('refM','Siapa menjawab')}
+  <div class="stack">${REF.map((q,i)=>i<4?`<div class="panel"><label class="f" for="rf${i}">${i+1}. ${esc(q)}</label>${ta('g.ref.'+m+'.'+i,'',3).replace('<textarea','<textarea id="rf'+i+'"')}</div>`:`<div class="panel"><span style="font-weight:800;display:block;margin-bottom:6px">5. ${esc(q)}</span><div class="subtabs" style="margin:0">${[[1,'Kurang'],[2,'Cukup'],[3,'Baik'],[4,'Sangat baik']].map(([v,l])=>`<label class="btn sm" style="${String(get('g.ref.'+m+'.4'))===String(v)?'background:var(--accent);color:var(--accent-ink)':''}"><input type="radio" name="sebaran${m}" data-bind="g.ref.${m}.4" data-render="1" value="${v}" ${String(get('g.ref.'+m+'.4'))===String(v)?'checked':''} style="position:absolute;opacity:0;width:1px;height:1px"> ${v} · ${l}</label>`).join('')}</div></div>`).join('')}</div>`}
+function f6end(){
+  const n=N();
+  return `<div class="panel stack"><h2>Hasil timmu</h2><p>Satu hal yang akan diperbaiki di diskusi berikutnya:</p><ul style="padding-left:0;list-style:none">${Array.from({length:n},(_,i)=>`<li style="margin-bottom:6px">${mchip(i)}: ${esc(get('g.ref.'+i+'.3')||'belum diisi')}</li>`).join('')}</ul></div>
+  <div class="panel stack"><h3>Ringkasan tim</h3><p class="muted small">Salin teks ini untuk ditunjukkan atau dikirim ke gurumu. Tidak ada yang terkirim otomatis.</p>${copyBox('ringkas',kelText())}</div>`}
+function kelText(){const g=S.g,n=g.n,L=[];
+  L.push('SEMUA BERSUARA · '+(g.nama||'Kelompok'));L.push('Anggota: '+Array.from({length:n},(_,i)=>mname(i)+' ('+PERAN[g.members[i].peran].n+', kartu '+kartuList(g.members[i].kartu).join('+')+')').join('; '));
+  L.push('','Kesimpulan kelompok:');KES.forEach((q,i)=>L.push((i+1)+'. '+q.replace(/\*\*/g,'')+'\n   '+(g.kes[i]||'-')));
+  L.push('','Persetujuan: '+Array.from({length:n},(_,i)=>mname(i)+(g.setuju[i]?' ✓':' -')).join(', '));
+  L.push('','Pencatatan kontribusi (berbagi/alasan/tanya/tanggap):');for(let i=0;i<n;i++){const t=(g.tally[i]||{});L.push('- '+mname(i)+': '+TKEY.map(([k])=>t[k]||0).join('/'))}
+  L.push('','Penyaji: '+(g.penyaji==null?'-':mname(g.penyaji)));return L.join('\n')}
+
+
+
+/* ============ LEMBAR KALIMAT BANTU ============ */
+function floaters(){
+  const g=S.g;if(S.ui.mode!=='kelompok'||!g.ready||(g.fase===6&&g.sub[6]==='tes'))return '';
+  if(!S.ui.bantu)return '<button class="btn pri fab" data-act="bantu">Kalimat bantu</button>';
+  const n=g.n,bm=bmember(),lv=lvOf(bm);
+  return '<aside class="sheet" aria-label="Kalimat bantu"><div class="sheet-in"><div class="row" style="justify-content:space-between"><h3>Kalimat bantu</h3><button class="btn sm" data-act="bantu">Tutup</button></div>'+
+   '<p class="small muted" style="margin:4px 0">Siapa yang pakai?</p><div class="subtabs" style="margin:0 0 6px">'+Array.from({length:n},(_,i)=>'<button data-act="bantu-m" data-m="'+i+'" aria-current="'+(i===bm)+'">'+avHTML(avOf(i))+esc(mname(i))+'</button>').join('')+'</div>'+
+   '<div class="lv" role="group">'+[1,2,3].map(l=>'<button data-act="level" data-m="'+bm+'" data-l="'+l+'" aria-current="'+(lv===l)+'">'+LVN[l]+'</button>').join('')+'</div>'+phrHTML(lv)+'</div></aside>'}
+
+/* ============ RENDER DAN EVENT ============ */
+function route(){const h=location.hash.replace('#','');S.ui.mode=h==='guru'?'guru':h==='kelompok'?'kelompok':'home'}
+function render(){
+  const y=window.scrollY;route();document.body.style.fontSize=['16px','18px','21px'][S.t.fs||0];
+  const v=S.ui.mode==='guru'?viewGuru():S.ui.mode==='kelompok'?viewKel():viewHome();
+  document.getElementById('view').innerHTML=v;
+  document.getElementById('floaters').innerHTML=floaters();
+  [['n-home','home'],['n-guru','guru'],['n-kel','kelompok']].forEach(([id,m])=>{const a=document.getElementById(id);if(S.ui.mode===m)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  drawTimer();window.scrollTo(0,y)}
+function toTop(){window.scrollTo(0,0)}
+async function copyText(id){const el=document.getElementById(id),msg=document.getElementById(id+'-msg');
+  try{await navigator.clipboard.writeText(el.value);msg.textContent='Tersalin.'}catch(e){el.focus();el.select();msg.textContent='Pilih teks lalu salin manual.'}}
+function acakKel(){const n=S.g.n;const pr=shuffle(n===4?['fas','pen','cat','sim']:['fas','pen','catsim']),kr=shuffle(n===4?['A','B','C','D']:['A','BD','C']);for(let i=0;i<n;i++){S.g.members[i].peran=pr[i];S.g.members[i].kartu=kr[i]}}
+function setN(n){S.g.n=n;const pr=n===4?['fas','pen','cat','sim']:['fas','pen','catsim'],kr=n===4?['A','B','C','D']:['A','BD','C'];for(let i=0;i<n;i++){S.g.members[i].peran=pr[i];S.g.members[i].kartu=kr[i]}}
+function undi(){const n=N();const btn=document.querySelector('[data-act="undi"]');if(btn)btn.disabled=true;let c=0;const fin=Math.floor(Math.random()*n);
+  const id=setInterval(()=>{const el=document.getElementById('undi');if(el)el.textContent=((c%n)+1);c++;if(c>14){clearInterval(id);S.g.penyaji=fin;save();render()}},90)}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.tagName==='INPUT')return;const a=el.dataset.act,d=el.dataset;
+  if(a==='timer-toggle')return timerToggle();
+  if(a==='timer-reset'){setTimer(timer.label,timer.total);return}
+  if(a==='tab'){S.t.tab=d.tab}
+  else if(a==='bagi'){bagi()}
+  else if(a==='set-timer'){setTimer(d.label,+d.sec);return}
+  else if(a==='inc'){const v=Math.max(0,(+get(d.path)||0)+ +d.d);set(d.path,v)}
+  else if(a==='skor-reset'){S.t.skor=['','','','']}
+  else if(a==='copy'){copyText(d.target);return}
+  else if(a==='setn'){setN(+d.n)}
+  else if(a==='acak-kel'){acakKel()}
+  else if(a==='mulai'){if(S.g.members.slice(0,S.g.n).some(m=>!m.nama.trim())){S.ui.setupErr=true;render();return}S.ui.setupErr=false;S.g.ready=true;S.g.fase=1;applyPhaseTimer()}
+  else if(a==='fase'){S.g.fase=+d.f;S.ui.open=null;applyPhaseTimer();toTop()}
+  else if(a==='sub'){S.g.sub[+d.f]=d.s;S.ui.open=null;applyPhaseTimer()}
+  else if(a==='open-kartu'){S.ui.open=+d.m}
+  else if(a==='close-kartu'){S.ui.open=null}
+  else if(a==='turn-next'){S.ui.turn=((S.ui.turn||0)+1)%S.g.n}
+  else if(a==='pick'){S.ui[d.key]=+d.m}
+  else if(a==='undi'){undi();return}
+  else if(a==='bantu'){S.ui.bantu=!S.ui.bantu}
+  else if(a==='level'){const mi=d.m!=null?+d.m:bmember();S.g.members[mi].lv=+d.l}
+  else if(a==='bantu-m'){S.ui.bantuM=+d.m}
+  else if(a==='pick-av'){S.g.members[+d.m].av=+d.a}
+  else if(a==='fs'){S.t.fs=((S.t.fs||0)+1)%3}
+  else if(a==='ask-reset'){S.ui.confirmReset=true}
+  else if(a==='reset-kel'){S.g=newG();S.ui.confirmReset=false;S.ui.open=null;setTimer('',0)}
+  else return;
+  save();render()});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.act==='gas'){S.ui.gas=+el.value;document.getElementById('simbox').innerHTML=simSVG(+el.value);document.getElementById('simtxt').innerHTML=simText(+el.value);return}
+  if(!el.dataset||!el.dataset.bind)return;
+  const v=el.type==='checkbox'?el.checked:el.value;set(el.dataset.bind,v);save()});
+document.addEventListener('change',e=>{
+  const el=e.target;if(!el.dataset||!el.dataset.bind||!el.dataset.render)return;
+  const v=el.type==='checkbox'?el.checked:el.value;set(el.dataset.bind,v);save();
+  if(el.dataset.bind==='ui.obsG')S.ui.obsG=+v;
+  render()});
+window.addEventListener('hashchange',()=>{S.ui.bantu=false;render();toTop();if(S.ui.mode==='kelompok'&&S.g.ready)applyPhaseTimer();else if(S.ui.mode!=='guru')setTimer('',0)});
+route();render();
+if(S.ui.mode==='kelompok'&&S.g.ready)applyPhaseTimer();
+</script>
+
+</body>
+</html>
